@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WebToAPK - Convert Website Menjadi APK</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="glass-header slide-down">
+        <div class="nav-container">
+            <div class="brand">
+                <i class="material-icons">android</i>
+                <div class="brand-text">
+                    <h1>WebToAPK</h1>
+                    <span>by faisdobleng</span>
+                </div>
+            </div>
+            <button class="menu-btn ripple" onclick="toggleSettings()"><i class="material-icons">settings</i></button>
+        </div>
+    </nav>
+
+    <main class="container fade-in">
+        
+        <section class="hero" id="heroSection">
+            <h2>Convert Website Menjadi APK Android</h2>
+            <p>Ubah website menjadi aplikasi Android (.APK) hanya dalam beberapa langkah.</p>
+            
+            <div class="hero-illustration">
+                <i class="fa-brands fa-android android-icon"></i>
+            </div>
+
+            <div class="hero-buttons">
+                <button class="btn-primary ripple" onclick="scrollToForm()">Mulai Konversi</button>
+                <button class="btn-secondary ripple" onclick="toggleModal('howToModal')">Cara Penggunaan</button>
+            </div>
+            
+            <div class="limit-status">
+                <span id="limitText">Sisa Konversi Hari Ini: 2/2</span>
+            </div>
+        </section>
+
+        <section class="form-section glass-panel" id="formSection">
+            <form id="convertForm">
+                <div class="form-group">
+                    <label>Website URL</label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">link</i>
+                        <input type="url" id="webUrl" placeholder="https://example.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">email</i>
+                        <input type="email" id="email" placeholder="email@domain.com" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Nama Aplikasi</label>
+                    <div class="input-wrapper">
+                        <i class="material-icons">smartphone</i>
+                        <input type="text" id="appName" placeholder="Masukkan nama aplikasi" minlength="3" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Upload Icon (PNG/JPG)</label>
+                        <input type="file" id="iconFile" accept="image/png, image/jpeg" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Splash Screen (PNG/JPG)</label>
+                        <input type="file" id="splashFile" accept="image/png, image/jpeg" required>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <h3>Pengaturan Tambahan</h3>
+                    <div class="form-group toggle-group">
+                        <label>Toolbar Aktif</label>
+                        <label class="switch">
+                            <input type="checkbox" id="enableToolbar" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Warna Toolbar</label>
+                            <input type="color" id="toolbarColor" value="#212121">
+                        </div>
+                        <div class="form-group">
+                            <label>Warna Judul Toolbar</label>
+                            <input type="color" id="toolbarTitleColor" value="#FFFFFF">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-primary btn-block ripple" id="buildBtn">Mulai Build APK</button>
+            </form>
+        </section>
+
+        <section class="progress-section glass-panel hidden" id="progressSection">
+            <div class="progress-container">
+                <i class="material-icons rotating-icon" id="progressIcon">autorenew</i>
+                <h3 id="progressTitle">Memulai Proses...</h3>
+                <p id="progressDesc">Mohon tunggu, jangan tutup halaman ini.</p>
+                
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <ul class="progress-steps" id="progressSteps">
+                    <li id="step1"><i class="material-icons">pending</i> Membuat Project...</li>
+                    <li id="step2"><i class="material-icons">pending</i> Mengupload Icon...</li>
+                    <li id="step3"><i class="material-icons">pending</i> Mengupload Splash...</li>
+                    <li id="step4"><i class="material-icons">pending</i> Memulai Build...</li>
+                    <li id="step5"><i class="material-icons">pending</i> Menunggu Build...</li>
+                    <li id="step6"><i class="material-icons">pending</i> Mengambil APK...</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="result-section glass-panel hidden" id="resultSection">
+            <div class="result-header">
+                <i class="material-icons text-success">check_circle</i>
+                <h3>Build Berhasil!</h3>
+            </div>
+            
+            <div class="result-card">
+                <div class="app-info">
+                    <div class="app-icon-preview">
+                        <i class="material-icons">android</i>
+                    </div>
+                    <div class="app-details">
+                        <h4 id="resAppName">Nama Aplikasi</h4>
+                        <p id="resPackageName">com.example.app</p>
+                        <span class="badge" id="resAppId">ID: 12345</span>
+                    </div>
+                </div>
+
+                <div class="result-data">
+                    <div class="data-item">
+                        <span>SHA Key</span>
+                        <code id="resShaKey">Memuat...</code>
+                        <button class="btn-icon ripple" onclick="copyToClipboard('resShaKey')"><i class="material-icons">content_copy</i></button>
+                    </div>
+                    <div class="data-item">
+                        <span>Keystore File</span>
+                        <a href="#" id="resKeyFile" class="link" target="_blank">Download Keystore</a>
+                    </div>
+                    <div class="data-item">
+                        <span>Source File</span>
+                        <a href="#" id="resSourceFile" class="link" target="_blank">Download Source</a>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <a href="#" id="resApkBtn" class="btn-primary btn-block ripple" target="_blank"><i class="material-icons">download</i> Download APK</a>
+                    <a href="#" id="resAabBtn" class="btn-secondary btn-block ripple" target="_blank"><i class="material-icons">download</i> Download AAB</a>
+                </div>
+            </div>
+            
+            <button class="btn-secondary btn-block ripple mt-1" onclick="resetForm()">Konversi Lagi</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Developer: faisdobleng</p>
+        <p>Copyright &copy; 2026 All Rights Reserved.</p>
+    </footer>
+
+    <div class="modal-overlay" id="howToModal">
+        <div class="modal glass-panel slide-up">
+            <div class="modal-header">
+                <h3>Cara Penggunaan</h3>
+                <button class="close-btn" onclick="toggleModal('howToModal')"><i class="material-icons">close</i></button>
+            </div>
+            <div class="modal-body">
+                <ol class="step-list">
+                    <li>Masukkan URL website yang ingin dijadikan aplikasi.</li>
+                    <li>Isi email aktif.</li>
+                    <li>Masukkan nama aplikasi.</li>
+                    <li>Upload icon aplikasi.</li>
+                    <li>Upload splash screen.</li>
+                    <li>Atur warna toolbar bila diperlukan.</li>
+                    <li>Tekan tombol Mulai Build APK.</li>
+                    <li>Tunggu proses build selesai.</li>
+                    <li>Download file APK jika proses berhasil.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal glass-panel slide-up">
+            <div class="modal-header">
+                <h3>Pengaturan & Informasi</h3>
+                <button class="close-btn" onclick="toggleSettings()"><i class="material-icons">close</i></button>
+            </div>
+            <div class="modal-body">
+                <div class="info-list">
+                    <div class="info-item"><span>Developer</span> <strong>faisdobleng</strong></div>
+                    <div class="info-item"><span>Versi</span> <strong>1.0</strong></div>
+                    <div class="info-item"><span>Tema</span> <strong>Dark Transparan</strong></div>
+                </div>
+                <p class="about-text">Website ini digunakan untuk mengubah website menjadi aplikasi Android menggunakan AppMaker API.</p>
+                <div class="settings-actions">
+                    <button class="btn-secondary ripple"><i class="material-icons">code</i> Download Website</button>
+                    <button class="btn-secondary ripple"><i class="material-icons">android</i> Download APK Website</button>
+                    <button class="btn-primary ripple" onclick="location.reload()"><i class="material-icons">refresh</i> Refresh</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">Notifikasi</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
